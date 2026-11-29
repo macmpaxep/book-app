@@ -16,7 +16,7 @@ const nextConfig: NextConfig = {
         destination: "/books/ventu/:slug.html",
       },
       {
-        source: "/au/vecceo/lost90k",
+        source: "/om/lesson",
         destination: "/books/au-vecceo-lost90k.html",
       },
       {
