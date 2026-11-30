@@ -80,6 +80,20 @@ h2{font-size:clamp(1.6rem,4.6vw,2.2rem);line-height:1.2;font-weight:500;margin:0
 .buy{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;max-width:560px}
 .buy .price{font-size:2.6rem;font-weight:600;line-height:1;margin:6px 0 14px}
 .buy p{margin:0 0 18px;color:#3d5766}
+.order-grid{display:grid;grid-template-columns:1fr;gap:20px;align-items:stretch}
+.info{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
+.info h3{font-size:1.15rem;font-weight:600;margin:0 0 14px}
+.info h3 + ul{margin-bottom:26px}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{position:relative;padding:0 0 12px 30px;color:#3d5766}
+.checks li:last-child{padding-bottom:0}
+.checks li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--accent)}
+.checks li::after{content:"";position:absolute;left:6px;top:8px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;padding:0 0 14px 44px;color:#3d5766;counter-increment:s}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.steps b{display:block;color:var(--ink);font-weight:600}
 .quote{font-size:clamp(1.4rem,4vw,2rem);line-height:1.3;font-weight:500;margin:0 0 14px;max-width:24em}
 .quote-cite{color:#b5c3cb;margin:0}
 .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
@@ -94,6 +108,7 @@ footer p{margin:0 0 6px}
 .sticky .btn{width:100%;box-shadow:0 10px 28px rgba(0,0,0,.35)}
 
 @media (min-width:860px){
+  .order-grid{grid-template-columns:1fr 1fr;gap:24px}
   .hero-grid{grid-template-columns:1fr 1fr;gap:56px}
   .cards{grid-template-columns:1fr 1fr}
   .section{padding:84px 0}
@@ -135,11 +150,27 @@ footer p{margin:0 0 6px}
   <div class="wrap">
     <p class="eyebrow">Come acquistare il libro</p>
     <h2>Scrivici su WhatsApp</h2>
-    <div class="buy">
-      <p class="eyebrow" style="margin:0">Prezzo</p>
-      <div class="price">17&nbsp;€</div>
-      <p>Scrivici su WhatsApp: ci accordiamo su pagamento e spedizione e ti confermiamo l’ordine. Possiamo anche scrivere una dedica per il destinatario e spedire il libro direttamente a lui.</p>
-      <a class="btn btn--full" href="https://wa.me/77753928056?text=Buongiorno%21%20Vorrei%20ordinare%20il%20libro%20%C2%ABConfessione%20di%20un%20nipote%20viziato%20e%20ingordo%2C%20e%20le%20lezioni%20di%20suo%20zio%C2%BB." target="_blank" rel="noopener noreferrer" data-umami-event="order-click-price">Ordina il libro<svg aria-hidden="true"><use href="#wa"/></svg></a>
+    <div class="order-grid">
+      <div class="buy">
+        <p class="eyebrow" style="margin:0">Prezzo</p>
+        <div class="price">17&nbsp;€</div>
+        <p>Scrivici su WhatsApp: ci accordiamo su pagamento e spedizione e ti confermiamo l’ordine.</p>
+        <a class="btn btn--full" href="__ORDER__" target="_blank" rel="noopener noreferrer" data-umami-event="order-click-price">Ordina il libro<svg aria-hidden="true"><use href="#wa"/></svg></a>
+      </div>
+      <div class="info">
+        <h3>Cosa ricevi</h3>
+        <ul class="checks">
+          <li>Il romanzo «Confessione di un nipote viziato e ingordo, e le lezioni di suo zio»</li>
+          <li>Una dedica scritta per il destinatario, se vuoi</li>
+          <li>Spedizione diretta a chi vuoi fare il regalo</li>
+        </ul>
+        <h3 style="margin-top:26px">Come ordinare</h3>
+        <ol class="steps">
+          <li><b>Scrivici su WhatsApp</b>Premi «Ordina il libro»: il messaggio è già pronto.</li>
+          <li><b>Ci accordiamo</b>Pagamento, indirizzo di spedizione ed eventuale dedica.</li>
+          <li><b>Ricevi il libro</b>Ti comunichiamo costi e tempi di spedizione alla conferma dell’ordine.</li>
+        </ol>
+      </div>
     </div>
   </div>
 </section>
