@@ -16,6 +16,10 @@ const nextConfig: NextConfig = {
         destination: "/books/ventu/:slug.html",
       },
       {
+        source: "/af/confessione-lezioni",
+        destination: "/books/af-confessione-lezioni.html",
+      },
+      {
         source: "/om/lesson",
         destination: "/books/au-vecceo-lost90k.html",
       },
