@@ -60,70 +60,10 @@ button.done{background:var(--ok);color:#fff}
 <body>
 <main>
   <h1>Оплата заказа</h1>
-  <p class="lead">Переведите сумму заказа на карту из приложения вашего банка.</p>
-
-  <dl class="card">
-    <div class="row stack">
-      <div>
-        <dt>Номер карты</dt>
-        <dd class="num" id="num">4549&nbsp;2406&nbsp;3205&nbsp;7727</dd>
-      </div>
-      <button type="button" data-copy="4549240632057727" data-label="Скопировать">Скопировать</button>
-    </div>
-    <div class="row">
-      <div>
-        <dt>Получатель</dt>
-        <dd class="holder" id="holder">AIBAR ABILOV</dd>
-      </div>
-      <button type="button" data-copy="AIBAR ABILOV" data-label="Скопировать">Скопировать</button>
-    </div>
-  </dl>
-
-  <ol class="steps">
-    <li><strong>Скопируйте номер карты</strong><span>Кнопка выше копирует номер без пробелов.</span></li>
-    <li><strong>Переведите сумму заказа</strong><span>В приложении банка выберите перевод по номеру карты.</span></li>
-    <li><strong>Отправьте чек в чат</strong><span>Мы подтвердим оплату и оформим заказ.</span></li>
-  </ol>
-
+  <p class="lead">Напишите нам в WhatsApp: подскажем, как оплатить заказ.</p>
+  <a href="https://wa.me/77753928056?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BA%D0%B0%D0%BA%20%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7." target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;background:#25d366;color:#fff;font-weight:600;font-size:17px;padding:16px;border-radius:12px;text-decoration:none;margin:18px 0">Написать в WhatsApp</a>
   <p class="note">Стоимость книги "Тетрадь в клетку" 9900тг со скидкой. После оплаты отправьте ваш точный адрес для доставки книги, а также ваше ФИО для регистрации в розыгрыше.</p>
-  <div class="sr" role="status" aria-live="polite" id="live"></div>
 </main>
 
-<script>
-(function(){
-  var num=document.getElementById('num');
-  function fit(){
-    num.style.fontSize='';
-    var fs=parseFloat(getComputedStyle(num).fontSize);
-    while(num.scrollWidth>num.parentNode.clientWidth&&fs>10){fs-=1;num.style.fontSize=fs+'px';}
-  }
-  fit();window.addEventListener('resize',fit);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
-  var live=document.getElementById('live');
-  function fallback(text){
-    var t=document.createElement('textarea');
-    t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';
-    document.body.appendChild(t);t.select();
-    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
-    document.body.removeChild(t);return ok;
-  }
-  function copy(text){
-    if(navigator.clipboard&&window.isSecureContext){
-      return navigator.clipboard.writeText(text).then(function(){return true;},function(){return fallback(text);});
-    }
-    return Promise.resolve(fallback(text));
-  }
-  document.querySelectorAll('button[data-copy]').forEach(function(b){
-    b.addEventListener('click',function(){
-      copy(b.getAttribute('data-copy')).then(function(ok){
-        b.textContent=ok?'Скопировано':'Не удалось';
-        b.classList.toggle('done',ok);
-        live.textContent=ok?'Скопировано':'Не удалось скопировать, выделите текст вручную';
-        setTimeout(function(){b.textContent=b.getAttribute('data-label');b.classList.remove('done');},1800);
-      });
-    });
-  });
-})();
-</script>
 </body>
 </html>
